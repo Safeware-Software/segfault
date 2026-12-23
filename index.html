@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>segfault.email</title>
+<meta name="claude:search" content="Branded landing page for segfault.email, an invite-only email service that is closed for now. Cobalt blue, a sliced wordmark, an envelope mark split by a fault line.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f2fbf;--ink:#f4f5ff;--soft:#c3c9fa;--fault:#ffc83d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a6e}}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+html,body{height:100%}
+body{font:400 18px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{min-height:100%;padding:32px clamp(20px,6vw,88px);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+svg{width:56px;height:44px;fill:none;stroke:var(--ink);stroke-width:4}
+.status{border:2px solid var(--fault);color:var(--fault);padding:6px 14px;font-weight:600}
+h1{font-size:clamp(4rem,19vw,15rem);font-weight:900;font-stretch:70%;line-height:.9;letter-spacing:-.01em}
+h1 span{display:block;position:relative}
+h1 b{display:block;font:inherit;clip-path:inset(-10% -10% 46% -10%);transform:translateX(.09em)}
+h1 b+b{position:absolute;inset:0;clip-path:inset(54% -10% -20% -10%);transform:none;color:var(--fault)}
+.tag{font-size:clamp(1.5rem,3.5vw,2.25rem);font-weight:600;line-height:1.2;margin-top:40px}
+.sub,footer{color:var(--soft)}
+.sub{margin-top:12px;max-width:44ch}
+footer{font-size:14px}
+pre{position:fixed;inset:0;overflow:hidden;padding:12px;font:13px/1.8 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);opacity:.13;pointer-events:none;user-select:none}
+.wrap{position:relative}
+</style>
+</head>
+<body>
+<pre id="log" aria-hidden="true"></pre>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 56 44" role="img" aria-label="segfault.email logo">
+      <path d="M8 4H52V20H8ZM8 4L30 16L52 4"/>
+      <path d="M2 28H46V40H2Z" stroke="#ffc83d" style="stroke:var(--fault)"/>
+    </svg>
+    <p class="status">Closed for now</p>
+  </header>
+  <main>
+    <h1 aria-label="segfault.email"><span aria-hidden="true"><b>segfault</b><b>segfault</b></span></h1>
+    <p class="tag">Access violation, by design.</p>
+    <p class="sub">segfault.email is invite-only email. We are not issuing invitations at this time.</p>
+  </main>
+  <footer><span>© 2026 segfault.email</span></footer>
+</div>
+<script>
+var m=['booting segfault.email','mail[139]: segfault at 0 error 4','smtpd[212]: segfault at 8 ip 00007f3a9c21 error 6','kernel: mail[139] general protection fault','imapd[301]: received SIGSEGV (signal 11)','kernel: BUG: unable to handle page fault for address 0000000000000000','systemd[1]: mail.service: main process exited, status=11/SEGV','kernel: Code: 48 8b 07 48 85 c0 74 1d 8b 40 08','mail[140]: core dumped'];
+var s='';
+for(var i=0;i<140;i++)s+='['+(i*0.004096).toFixed(6).padStart(12)+'] '+m[i%m.length]+'\n';
+document.getElementById('log').textContent=s;
+</script>
+</body>
+</html>
